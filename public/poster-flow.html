@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>MuseOn — User Flow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    background:#f0f2f7;
+    font-family:'Inter',system-ui,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:36px 28px;
+  }
+
+  .card{
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:24px;
+    padding:44px 52px 48px;
+    width:860px;
+    box-shadow:0 4px 32px #00000010;
+  }
+
+  /* ── Header ── */
+  .header{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:36px;
+  }
+  .logo-row{
+    display:flex;align-items:center;gap:12px;margin-bottom:10px;
+  }
+  .logo-icon{
+    width:42px;height:42px;
+    background:linear-gradient(135deg,#7c6fff,#4fd1c5);
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+  }
+  .logo-text{
+    font-size:36px;font-weight:900;letter-spacing:-1px;
+    background:linear-gradient(90deg,#7c6fff,#4fd1c5);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .tagline{
+    font-size:13.5px;color:#7a90aa;font-weight:500;letter-spacing:.3px;
+  }
+
+  /* ── Divider ── */
+  .divider{
+    height:1px;background:#e8edf5;margin-bottom:32px;
+  }
+
+  /* ── Section label ── */
+  .section-label{
+    font-size:9.5px;font-weight:700;letter-spacing:2.5px;
+    color:#a0b0c8;text-transform:uppercase;
+    text-align:center;margin-bottom:28px;
+  }
+
+  /* ── Steps ── */
+  .steps{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    position:relative;
+    padding:0 4px;
+  }
+
+  /* connector */
+  .steps::before{
+    content:'';
+    position:absolute;
+    top:30px;left:8%;right:8%;
+    height:1.5px;
+    background:linear-gradient(90deg,
+      #c9bfff 0%,#9de8f0 25%,#a3f0bd 50%,#fdd0a0 75%,#f9b8dc 100%);
+    z-index:0;
+  }
+
+  .step{
+    display:flex;flex-direction:column;align-items:center;
+    position:relative;z-index:1;
+    flex:1;
+  }
+
+  .bubble{
+    width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    margin-bottom:14px;
+    position:relative;
+    border:1.5px solid var(--border);
+    background:var(--bg);
+  }
+  .bubble::before{
+    content:'';
+    position:absolute;inset:-1px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    z-index:-1;
+    opacity:.18;
+    filter:blur(8px);
+  }
+
+  .num{
+    position:absolute;top:-3px;right:-3px;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    font-size:9px;font-weight:800;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .step-title{
+    font-size:12px;font-weight:700;color:#1e2d3d;
+    text-align:center;margin-bottom:6px;line-height:1.35;
+  }
+  .step-sub{
+    font-size:10px;color:#8aa0b8;
+    text-align:center;line-height:1.55;max-width:118px;
+  }
+
+  /* ── Arrow ── */
+  .arr{
+    position:absolute;top:25px;right:-10px;
+    font-size:16px;color:#d0dcea;z-index:2;
+  }
+
+  /* ── Footer badges ── */
+  .footer{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:36px;
+    padding-top:28px;
+    border-top:1px solid #e8edf5;
+  }
+  .badge{
+    display:flex;align-items:center;gap:7px;
+    background:#f6f8fc;
+    border:1px solid #e2e8f0;
+    border-radius:40px;
+    padding:8px 18px;
+    font-size:11px;font-weight:600;color:#7a90aa;
+  }
+  .badge span{font-size:15px;}
+  .badge strong{color:#3a5068;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-icon">🌐</div>
+      <div class="logo-text">MuseOn</div>
+    </div>
+    <div class="tagline">Your crowd controls the room — no app, no account, just connect</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">How it works</div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="bubble" style="--bg:#f0eeff;--border:#c9bfff;--c1:#7c6fff;--c2:#a78bfa;">
+        📱
+        <div class="num" style="--c1:#7c6fff;--c2:#a78bfa;">1</div>
+      </div>
+      <div class="step-title">Scan &amp; Connect</div>
+      <div class="step-sub">Scan first QR to connect, then the second to open the local app</div>
+      <div class="arr">›</div>
+    </div>
+
+    <div class="step">
+      <div class="bubble" style="--bg:#e8fafc;--border:#9de8f0;--c1:#4fd1c5;--c2:#38bdf8;">
+        👤
+        <div class="num" style="--c1:#4fd1c5;--c2:#38bdf8;">2</div>
+      </div>
+      <div class="step-title">Check In</div>
+      <div class="step-sub">Instant access, enter your name and you're in!</div>
+      <div class="arr">›</div>
+    </div>
+
+    <div class="step">
+      <div class="bubble" style="--bg:#edfbf2;--border:#a3f0bd;--c1:#4ade80;--c2:#86efac;">
+        🎤
+        <div class="num" style="--c1:#4ade80;--c2:#86efac;">3</div>
+      </div>
+      <div class="step-title">Nominate Songs</div>
+      <div class="step-sub">Search Spotify, add tracks to the crowd pool</div>
+      <div class="arr">›</div>
+    </div>
+
+    <div class="step">
+      <div class="bubble" style="--bg:#fff7ee;--border:#fdd0a0;--c1:#fb923c;--c2:#fbbf24;">
+        🗳️
+        <div class="num" style="--c1:#fb923c;--c2:#fbbf24;">4</div>
+      </div>
+      <div class="step-title">Vote</div>
+      <div class="step-sub">Top-voted song auto-plays next on Spotify</div>
+      <div class="arr">›</div>
+    </div>
+
+    <div class="step">
+      <div class="bubble" style="--bg:#fff0f8;--border:#f9b8dc;--c1:#f472b6;--c2:#e879f9;">
+        💬
+        <div class="num" style="--c1:#f472b6;--c2:#e879f9;">5</div>
+      </div>
+      <div class="step-title">Chat Live</div>
+      <div class="step-sub">Message the whole event in real-time local chat</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="badge"><span>🍓</span> Runs on <strong>Raspberry Pi</strong></div>
+    <div class="badge"><span>🎵</span> Powered by <strong>Spotify API</strong></div>
+    <div class="badge"><span>📶</span> Works <strong>offline</strong></div>
+    <div class="badge"><span>⚛️</span> Built with <strong>React + Vite</strong></div>
+    <div class="badge"><span>🌐</span> Open in <strong>any browser</strong></div>
+    <div class="badge"><span>🐍</span> Backend in <strong>Python</strong></div>
+  </div>
+
+</div>
+</body>
+</html>
